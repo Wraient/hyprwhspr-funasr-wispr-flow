@@ -1,0 +1,16 @@
+[Unit]
+Description=Local Fun-ASR (DashScope) OpenAI-compatible transcription proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/funasr-proxy.env
+ExecStart=%h/.local/share/funasr-proxy/venv/bin/python %h/.local/share/funasr-proxy/server.py
+Restart=on-failure
+RestartSec=2
+# Local-only proxy
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

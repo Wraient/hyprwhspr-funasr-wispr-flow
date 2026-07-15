@@ -1,0 +1,14 @@
+[Unit]
+Description=Remove hyprwhspr dictation entries from Vicinae/cliphist
+After=hyprwhspr.service
+Wants=hyprwhspr.service
+
+[Service]
+Type=simple
+ExecStart=%h/.config/hypr/scripts/hyprwhspr-clipboard-cleanup.sh
+Restart=on-failure
+RestartSec=2
+Environment=HYPRWHSPR_CLIP_DELAY=2
+
+[Install]
+WantedBy=default.target

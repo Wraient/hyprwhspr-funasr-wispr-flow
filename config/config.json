@@ -1,0 +1,23 @@
+{
+  "primary_shortcut": "SUPER+ALT+D",
+  "recording_mode": "toggle",
+  "transcription_backend": "rest-api",
+  "rest_endpoint_url": "http://127.0.0.1:8787/v1/audio/transcriptions",
+  "rest_timeout": 60,
+  "rest_audio_format": "wav",
+  "rest_headers": {},
+  "rest_body": {},
+  "language": "en",
+  "audio_feedback": false,
+  "prefer_clipboard_paste": false,
+  "mic_osd_enabled": true,
+  "mic_osd_style": "pill",
+  "cancel_shortcut": null,
+  "clipboard_behavior": true,
+  "clipboard_clear_delay": 1.0,
+  "inject_mode": null,
+  "start_sound_volume": 0.0,
+  "stop_sound_volume": 0.0,
+  "error_sound_volume": 0.0,
+  "post_transcription_hook": "${HOME}/.local/share/hyprwhspr/analytics/log_transcription.py"
+}
