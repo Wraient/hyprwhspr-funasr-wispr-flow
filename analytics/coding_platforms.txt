@@ -1,0 +1,81 @@
+# Specific product/app tokens only (case-insensitive substring).
+# Avoid broad words like "code", "continue", "ai", "terminal".
+#
+# Desktop agent IDEs / editors
+cursor
+windsurf
+vscodium
+code-oss
+code - oss
+visual studio code
+android studio
+android-studio
+intellij
+pycharm
+webstorm
+phpstorm
+goland
+clion
+rider
+datagrip
+rubymine
+appcode
+dataspell
+jetbrains
+zed
+sublime_text
+sublime text
+gnome-builder
+qtcreator
+xcode
+neovim
+helix
+# Agent CLIs / product names (must be specific)
+codex
+opencode
+open code
+open-code
+claude code
+claude-code
+copilot
+github copilot
+codeium
+tabnine
+continue.dev
+cody
+sourcegraph
+devin
+aider
+openhands
+open hands
+swe-agent
+devika
+goose
+cline
+roo
+kilocode
+crush
+factory droid
+# Cloud coding products (specific hosts/names)
+replit
+bolt.new
+v0.dev
+lovable
+stackblitz
+codesandbox
+gitpod
+codespaces
+github.dev
+project idx
+firebase studio
+# Notebooks / data IDEs
+jupyterlab
+jupyter-lab
+colab
+databricks
+rstudio
+spyder
+# Local LLM coding UIs (optional)
+lm studio
+open webui
+anythingllm

@@ -217,6 +217,18 @@ class Controller:
             if self.caps_physically_down:
                 return
             self.caps_physically_down = True
+            self._caps_cancel_active = False
+            self._sync_mode_with_status()
+            # While dictating: CapsLock cancels (discard, no transcript/paste).
+            if self.is_recording() or self.mode in ("toggle", "ptt"):
+                print("[escape-gesture] CapsLock → CANCEL recording", flush=True)
+                self.send("cancel")
+                self.mode = "idle"
+                self.ptt_armed = False
+                self._caps_cancel_active = True
+                self._cancel_hold_timer()
+                return
+            # Idle: CapsLock acts as Escape for apps
             self.emit_key(ecodes.KEY_ESC, 1)
 
     def on_caps_up(self) -> None:
@@ -224,7 +236,11 @@ class Controller:
             if not self.caps_physically_down:
                 return
             self.caps_physically_down = False
+            if getattr(self, "_caps_cancel_active", False):
+                self._caps_cancel_active = False
+                return
             self.emit_key(ecodes.KEY_ESC, 0)
+
 
     def _is_grab_keyboard(self, dev: InputDevice) -> bool:
         """Only grab real typing keyboards. Never touchpads/mice."""
@@ -361,7 +377,7 @@ class Controller:
             print("[escape-gesture] WARNING: no keyboards grabbed", flush=True)
         print(
             f"[escape-gesture] ready\n"
-            f"  CapsLock → Escape (apps)\n"
+            f"  CapsLock → cancel while recording / Escape when idle\n"
             f"  Escape TAP  (<{HOLD_MS}ms) → whisper toggle\n"
             f"  Escape HOLD (>={HOLD_MS}ms) → whisper PTT\n"
             f"  devices: {len(self.devices)}",
